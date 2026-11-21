@@ -8,7 +8,7 @@ Click **Check for updates** to see if a newer version of UrsaNAS is available, a
 
 ### Installing system updates
 
-Tick the system packages you want, then click **Update the selected packages**. While they install, a blue panel shows what is happening: the names of the packages being updated, a moving progress bar, and the latest lines the system prints as it downloads and installs each one. Some updates take several minutes, so you can leave the window open and watch; the list refreshes by itself when it's done.
+Tick the system packages you want — the box in the table header selects or clears them all at once — then click **Update the selected packages**. While they install, a blue panel shows what is happening: the names of the packages being updated, a moving progress bar, and the latest lines the system prints as it downloads and installs each one. Some updates take several minutes, so you can leave the window open and watch; the list refreshes by itself when it's done.
 
 Some system updates are marked **"Manual only"**: these restart an important service or change the core of the system, so they're never installed automatically, only when you choose to.
 
