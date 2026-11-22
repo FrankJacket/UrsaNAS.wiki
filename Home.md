@@ -2,7 +2,7 @@
 
 UrsaNAS turns a computer into a network storage box ("NAS") that your other devices — phones, laptops, TVs, media players — can use to store and read files over your home network. Everything is managed from a web page, so you never need to type commands.
 
-This wiki is written for the person running the NAS, not for a technician. It explains what each page of the interface does and why you'd use it, without going into the technical details behind it.
+This wiki is written for the person running the NAS, not for a technician. It explains what each page of the interface does and why you'd use it, without going into the technical details behind it. To see UrsaNAS in pictures before installing it, visit the [presentation site](https://ursanas.fcote.com/).
 
 ## Where to start
 
