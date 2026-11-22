@@ -18,4 +18,6 @@ Select a file or folder, then use the toolbar above the list:
 - **Rename**, **Move**, **Copy**, **Delete** — the usual file operations.
 - **Permissions** — open the permissions of the selected folder; see **[Advanced Permissions](Advanced-Permissions)**.
 
+The list shows each item's **Created on** date, **Modified** date, **Size** and **Owner** (the person who created it; items made from this web interface show *Web interface*).
+
 Any folder marked **"Inheritance off"** has its own permissions, separate from its parent — a quick way to spot where access differs from the rest of a share.

@@ -10,7 +10,11 @@ On the **Shares** page, click **Add a share**. Give it a name, point it at a fol
 - **Read/write**: they can also add, change and delete files.
 - **Advanced permissions**: instead of one setting for everyone, you decide exactly who can do what. See **[Advanced Permissions](Advanced-Permissions)**.
 
-Right after creating a share, UrsaNAS opens its permissions for you, since a brand-new share isn't accessible to anyone yet.
+A share's settings are in one dialog with two tabs: **General** (name, folder, description, NFS and FTP) and **Permissions**. A new share starts with advanced permissions, so after **Save** the dialog stays open on the **Permissions** tab: a brand-new share isn't accessible to anyone yet. To change the permissions of an existing share later, click its **Advanced permissions** badge in the list (it opens the **Permissions** tab), or **Edit**.
+
+Advanced permissions need a file system that can store them: ext4, XFS, Btrfs and ZFS can, **exFAT, NTFS and FAT cannot**. A share on one of those keeps the simple mode, with a list of allowed users and a **Read-only** switch on the **Permissions** tab.
+
+To offer a share over **NFS**, switch it on in the **General** tab and list at least one client (an address, a network such as `192.168.1.0/24`, or a host name).
 
 ## Connecting to a share
 

@@ -2,7 +2,7 @@
 
 Most shares work fine with the simple **Read-only** / **Read/write** choice described in [Sharing Files](Sharing-Files). Turn on **Advanced permissions** for a share only when different people need different access to it — for example, everyone can read a folder but only one person can change it, or a subfolder needs to stay private to a few people.
 
-You'll find this on a share's settings, or by clicking **Permissions** in the [File Manager](File-Manager) on any folder inside it.
+You'll find this on the **Permissions** tab of a share's settings (click the **Advanced permissions** badge in the **Shares** list), or by clicking **Permissions** in the [File Manager](File-Manager) on any folder inside it.
 
 ## How it works
 
@@ -18,6 +18,10 @@ Each permission you add says: this **user or group** is **allowed** (or **denied
 - **Full control** — can also change who else has access.
 
 That's normally all you need. The full list of fine-grained boxes underneath (traverse, read attributes, and so on) is there for unusual cases; leave them alone unless you specifically know you need one.
+
+The **Admins** group is not offered here: its members already have full access everywhere.
+
+Advanced permissions are only available on file systems that can store them (ext4, XFS, Btrfs, ZFS), not on exFAT, NTFS or FAT drives.
 
 ## A tip on sub-folders
 
