@@ -20,7 +20,7 @@ See [Storage](Storage) for what these mean. In short: back up what's on it if yo
 
 ## I forgot an administrator password
 
-Ask another administrator to open the **[Accounts](Accounts)** page and set a new password for you. If there's only one administrator and nobody can sign in, this needs to be fixed at the system level — contact whoever manages the NAS for you.
+Ask another administrator to open the **[Users](Accounts)** page and set a new password for you. If there's only one administrator and nobody can sign in, this needs to be fixed at the system level — contact whoever manages the NAS for you.
 
 ## Something changed and I don't know why
 

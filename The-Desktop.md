@@ -12,7 +12,7 @@ The icons are grouped by purpose:
 | **Storage** | Disks, ZFS pools, Datasets, Remote storage, Backups |
 | **Sharing** | Shares, Services, File Manager |
 | **Virtualization** | Virtual machines, and Docker (only when Docker is installed and running) |
-| **Accounts** | Users, Groups, Administrators |
+| **Accounts** | Users (with their administrator role), Groups |
 | **Monitoring** | Alerts, Audit log |
 
 A small red or orange number on the **Alerts** icon tells you how many alerts need your attention.

@@ -15,7 +15,7 @@ Once it's installed, it takes a few minutes to finish. At the end, it prints the
 ## Signing in for the first time
 
 1. Open the address the installer printed in a web browser, on a device connected to the same network.
-2. The first time, you'll be asked to **create the first administrator** account: choose a username and a strong password. This account can do anything on the NAS, so keep the password safe.
+2. The first time, you'll be asked to **create the first administrator** account: choose a username and a strong password. It is a regular user of the NAS who is also an administrator (it can reach every share and manage the NAS), so keep the password safe.
 3. You're in. The first thing you see is the **[desktop](The-Desktop)**, with an icon for every feature. Click an icon to open it in a window; open **Dashboard** for a quick health check of the machine.
 
 ## What to do next
