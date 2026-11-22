@@ -27,9 +27,23 @@ Each container is a row you can **expand**. The collapsed row shows its name, im
 - for each **network** it is connected to: the network name, its **IP address**, the gateway and the MAC address (and the IPv6 address if it has one). A stopped container has no address yet and shows `--`;
 - the buttons to **Stop**, **Restart**, **Edit**, see the **Logs** or **Delete** it.
 
+## Creating or editing a container
+
+The container dialog is split into collapsible sections; only one is open at a time:
+
+1. **Settings** — the image, the name, the network and the restart policy.
+2. **Ports** — which port of the NAS leads to which port of the container.
+3. **Environment variables**
+4. **Storage locations** — NAS folders or Docker volumes mapped inside the container.
+5. **Capabilities** — the Linux rights granted to the container.
+
+## Volumes and networks
+
+This section has two tabs, **Volumes** and **Networks**.
+
 ## Networks
 
-In **Volumes and networks**, the **Networks** list works the same way: click a network to expand it and see its subnet, gateway, IP range, IPv6, the containers connected to it, and a **Delete network** button. The networks Docker creates itself (`bridge`, `host`, `none`) cannot be deleted.
+In the **Networks** tab, the list works the same way: click a network to expand it and see its subnet, gateway, IP range, IPv6, the containers connected to it, and a **Delete network** button. The networks Docker creates itself (`bridge`, `host`, `none`) cannot be deleted.
 
 **Create a network** asks for:
 

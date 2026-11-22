@@ -8,6 +8,8 @@ UrsaNAS regularly checks the health of your storage pools and disks. If somethin
 
 While at least one alert is active, an indicator with the number of alerts appears at the bottom right of the screen, in the taskbar (orange for warnings, red for critical alerts), and the **Alerts** icon on the [desktop](The-Desktop) shows the same number. Click either to open the **Alerts** window.
 
+To tidy the **History** tab, click **Clear the history** and confirm. This deletes the alerts that are already resolved; the alerts still active stay until the problem is gone.
+
 Click **Check now** at any time for an immediate check instead of waiting for the next automatic one.
 
 ### Getting alerts by email
@@ -17,3 +19,8 @@ Open the **Email notifications** tab to have an email sent to you automatically 
 ## Audit log
 
 The **Audit log** (in the **Monitoring** group of the desktop) is a plain history of actions taken on the NAS — shares created, settings changed, updates installed, and so on, each with who did it and when. Use it to answer "what changed, and when?" if something looks different from how you left it.
+
+The table shows the latest 200 entries. Two buttons sit above it:
+
+- **Download CSV** saves *every* entry as a spreadsheet-friendly `.csv` file (UTF-8, dates in UTC). The download itself is recorded in the log.
+- **Clear the log** deletes all the entries for good, after a confirmation. Download the log first if you want to keep a copy. The clearing is recorded as the first new entry.

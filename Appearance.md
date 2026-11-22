@@ -16,6 +16,7 @@ The colour schemes work with both the light and the dark theme. Switch between t
 The wallpaper is the background of the desktop. You can choose:
 
 - **Theme color**, a soft gradient in the colour you picked above. This is the default.
+- **None**, a plain background in the colour of the theme (light or dark), with no picture or gradient.
 - One of the **provided wallpapers**: Aurora, Dusk, Midnight, Dune and Mist.
 - **My image**, a picture of your own. Click **Upload an image** and pick a PNG, JPEG or WebP file of up to 10 MB. It is used straight away, and **Remove my image** deletes it again.
 
