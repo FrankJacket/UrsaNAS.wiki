@@ -37,6 +37,15 @@ The container dialog is split into collapsible sections; only one is open at a t
 4. **Storage locations** — NAS folders or Docker volumes mapped inside the container.
 5. **Capabilities** — the Linux rights granted to the container.
 
+## Creating or editing a stack
+
+The stack dialog has two tabs:
+
+- **Compose file** — the `compose.yml` of the stack. It is checked as you type; a file with an error can't be saved. The **Insert a NAS folder path** button adds a NAS folder where the cursor is.
+- **Environment file** — the optional `.env` file of the stack, saved next to `compose.yml`. Write one `NAME=value` per line (lines starting with `#` are comments), then use the values in the compose file as variables, for example `${PORT}`. It is the right place for passwords. The compose file is checked together with it, so a variable defined only here is accepted. Leave it empty if you don't need one: an empty file is not kept.
+
+Both files are saved together by **Save** or **Save and start**.
+
 ## Volumes and networks
 
 This section has two tabs, **Volumes** and **Networks**.
