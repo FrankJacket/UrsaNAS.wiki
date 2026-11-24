@@ -8,6 +8,12 @@ The full, step-by-step instructions are in **[Install.md](https://github.com/Fra
 2. **Run the installer** on the machine, as described in [Install.md](https://github.com/FrankJacket/UrsaNAS/blob/master/Install.md). It takes a few minutes (longer on Debian, where the ZFS module is compiled) and prints the address of the interface when it's done.
 3. **Leave your data disks empty and unmounted.** You prepare them later from the web interface — see [Storage](Storage).
 
+## Installing Linux and UrsaNAS in one go
+
+If you'd rather not install Linux and then UrsaNAS in two steps, you can build an **installation ISO** that does both. You start the machine from it and answer only a few questions: language, country and keyboard, then one page for the **machine name**, the **first user** and the **size of the system disk** (64 GB by default). The installer partitions the disk (boot partition, swap and root file system, leaving the rest of the disk untouched), installs Linux with an SSH server, `sudo` and everything UrsaNAS needs, and UrsaNAS itself is installed the first time the machine starts. The steps to build the ISO and use it are in the section *Installing from the UrsaNAS ISO* of **[Install.md](https://github.com/FrankJacket/UrsaNAS/blob/master/Install.md)**.
+
+Keep in mind that this installation **erases the system disk**, so use a machine or a virtual machine that you can erase.
+
 ## Next
 
 Once the installer finishes and prints an address, continue with **[Getting Started](Getting-Started)** to sign in and start setting things up.
