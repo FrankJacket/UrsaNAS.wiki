@@ -46,6 +46,39 @@ The stack dialog has two tabs:
 
 Both files are saved together by **Save** or **Save and start**.
 
+## Updating applications
+
+UrsaNAS can tell you when a newer version of an image has been published. It never updates anything by itself: you decide when.
+
+**Check for image updates**, at the top of the **Images** section, asks the registries (Docker Hub, for example) about the images your containers use. Nothing is downloaded. The date of the last check is shown next to the button. The result is shown as a label in the **Images**, **Containers** and **Stacks** sections. If you turn on the scheduled update check in the system settings (it is off by default), the images are checked at the same time and the result is written to the activity log.
+
+| Label | Meaning |
+|---|---|
+| **Up to date** | The NAS has the version the registry currently publishes. |
+| **Update available** | A newer version was published under the same name. |
+| **To recreate** | The new image is already on the NAS, but the container still uses the old one. |
+| **Pinned version** | The image is fixed to one exact version (`@sha256:…`), so there is nothing to update. |
+| **Cannot be checked** | The image was built on the NAS, is in a private registry, or the registry could not be reached. Hover over the label, or expand the container, to see why. |
+
+In the **Stacks** section, **Rebuild** recreates **all** the containers of the stack with the images already on the NAS, then starts them. It doesn't look for newer versions (an image that is missing from the NAS is still downloaded, and so is one your compose file asks to always pull). It asks you to confirm: volumes and NAS folders are kept, but anything written inside a container itself is lost.
+
+Image updates are applied from the **Images** section. Press **Update** on the image (shown only when there is something to apply). The confirmation names what is affected:
+
+- **Single containers** that use the image: UrsaNAS downloads it and recreates each container with the same settings. If the new container can't be created, the previous one is put back; this does not cover an application that starts and then fails. A container with settings UrsaNAS can't reproduce is not updated, and you are told why.
+- **Stacks** that use the image: the whole stack is updated. Its other images are downloaded too, so other services can be recreated, and a stopped stack is started.
+
+Volumes and NAS folders are kept, but **anything written inside a container itself is lost**. If one item fails, the others are still updated, and you see the result.
+
+The image that was replaced is then deleted. It is kept if it still has another name or if a container still uses it. Only the image you updated is cleaned up this way: when a stack update also replaces other images, or for older leftovers (shown without a version), use **Clean unused images**. To go back to a deleted version you have to download it again by its exact version number.
+
+For an image that **cannot be checked** (a private registry, for example), use **Download an image** with the same name: if a new version arrives, the image shows **To recreate** and gets the **Update** button.
+
+Keep in mind:
+
+- Only the name you use is followed. With `nginx:1.27`, a new publication of `1.27` is reported, but the release of `1.28` is not.
+- Private registries can't be checked: the credentials of `docker login` are not used.
+- For images published for several processor types, a change that concerns another type can be reported too.
+
 ## Volumes and networks
 
 This section has two tabs, **Volumes** and **Networks**.
