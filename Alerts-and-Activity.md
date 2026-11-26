@@ -4,7 +4,7 @@ UrsaNAS keeps an eye on itself in the background and lets you know when somethin
 
 ## Alerts
 
-UrsaNAS regularly checks the health of your storage pools and disks. If something looks wrong — a pool that's degraded, a disk that's failing — it's raised as an **alert** on this page, marked **Warning** or **Critical**. An alert clears itself once the problem is resolved; past alerts stay visible under **History**.
+UrsaNAS regularly checks the health of your storage pools and disks. If something looks wrong — a pool that's degraded, a disk that's failing — it's raised as an **alert** on this page, marked **Warning** or **Critical**. A [scheduled task](Scheduled-Tasks) whose run fails raises an alert right away. An alert clears itself once the problem is resolved; past alerts stay visible under **History**.
 
 While at least one alert is active, an indicator with the number of alerts appears at the bottom right of the screen, in the taskbar (orange for warnings, red for critical alerts), and the **Alerts** icon on the [desktop](The-Desktop) shows the same number. Click either to open the **Alerts** window.
 

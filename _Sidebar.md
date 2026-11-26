@@ -26,6 +26,7 @@
 **The NAS itself**
 - [Network](Network)
 - [Alerts and Activity](Alerts-and-Activity)
+- [Scheduled Tasks](Scheduled-Tasks)
 - [System Settings](System-Settings)
 
 **Help**
