@@ -23,6 +23,6 @@ Times you set here are the NAS's own clock, shown at the top of this tab.
 
 ## Configuration backup
 
-This downloads a small file with your NAS's **setup** — shares, local accounts, network settings, backup job and [scheduled task](Scheduled-Tasks) definitions, and so on — so you can quickly set everything back up again if the NAS ever needs a full reset. It does **not** contain your actual files, and it never includes passwords (you'll re-enter those after a restore).
+This downloads a small file with your NAS's **setup** — shares, local accounts, network settings, backup job and [scheduled task](Scheduled-Tasks) definitions, and so on — so you can quickly set everything back up again if the NAS ever needs a full reset. It does **not** contain your actual files, and it never includes account or e-mail passwords (you'll re-enter those after a restore). The text of your [scheduled scripts](Scheduled-Tasks) is included as written: if a script contains a password, so does the file.
 
 Click **Download**, optionally turning on **Protect the ZIP file with a password** first if you'd rather not leave the file unprotected. Keep the downloaded file somewhere safe, separate from the NAS itself.
