@@ -9,6 +9,11 @@ The **Disks** page lists every disk the NAS can see, with its size, health and w
 - **Partition and format** a new disk to prepare it for use.
 - **Erase** a disk you no longer need, wiping everything on it.
 - Check a disk's health at a glance — a disk marked anything other than "Normal" is worth keeping an eye on, and worth backing up from and replacing if it says "Failing".
+- Ask a disk to test itself, with **Short SMART self-test** or **Long SMART self-test** in the disk's **…** menu. A short test takes a few minutes; a long one reads the whole disk and can take many hours. The disk stays usable, but may be slower. This doesn't change anything on the disk, so it also works on a disk in use.
+
+Each disk's **Self-test** field shows the test in progress, or the result of the latest one: **Passed**, **Failed** or **Aborted** (rest the mouse on a failed or aborted result to read what the disk says). It is read again about once a minute. **No result** means the disk has no test to show. **Not supported** is usual for virtual disks and for some USB enclosures, and the two menu entries are then unavailable, as they are while a test is running.
+
+A test started here isn't kept in a task history and raises no alert, even if it fails: check the result on this page. To test your disks regularly and be alerted, create a [scheduled task](Scheduled-Tasks#smart-self-tests).
 
 A disk already used by the system, or already part of a pool, is marked as such and most of these actions are unavailable for it — that's expected.
 
@@ -23,6 +28,8 @@ A **pool** groups several disks together so they behave like one large, more rel
 | **RAIDZ2** | Needs at least 4 disks. The pool can lose **two** disks at once without losing any data. |
 
 Once created, a pool shows its used/free space and overall health (Online, Degraded, or Faulted). **Degraded** means a disk needs attention but your data is still safe; **Faulted** means act immediately. The **Scrub** button asks the pool to check all of its data for silent corruption — safe to run any time, and worth doing occasionally.
+
+The **TRIM** button tells the pool's SSDs which space is no longer used, which helps them keep their speed. The **TRIM** line of the pool shows whether it is in progress, paused, completed or not done. The button is unavailable while a TRIM is running or paused, and for a pool where no disk supports TRIM, such as a pool of hard drives. A TRIM started here raises no alert; a [scheduled task](Scheduled-Tasks#trim) can run it regularly.
 
 Creating a pool erases everything on the disks you choose for it, so only pick disks that are empty or no longer needed.
 

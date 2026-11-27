@@ -8,6 +8,8 @@ Backups and system updates keep their own schedules: see [Backups](Backups) and 
 
 - **ZFS snapshots** — takes a snapshot of one or more datasets, a picture of their files at that moment.
 - **Pool scrub** — reads all the data of one or more ZFS pools and checks that it is still intact.
+- **Pool TRIM** — tells the SSDs of one or more ZFS pools which space is no longer used, which helps them keep their speed. See [TRIM](#trim).
+- **SMART self-test** — asks one or more disks to test themselves. See [SMART self-tests](#smart-self-tests).
 - **Custom script** — runs a Bash script that you write. See [Scripts](#scripts).
 
 > **Your pools are already scrubbed once a month.** The NAS's operating system does it by itself on the second Sunday of every month, shortly after midnight, even without any task. Create a scrub task if you want to scrub more often or at another time. The system's own scrubs don't appear in the task history and don't raise task alerts. If a scrub is already running when a task starts, the task leaves that pool alone.
@@ -18,9 +20,36 @@ Click **New task**, give it a name, then fill in the two tabs.
 
 ### Task
 
-Choose the **Type**, then tick the datasets or pools, or write your [script](#scripts). The type of a task can't be changed afterwards.
+Choose the **Type**, then tick the datasets, pools or disks, or write your [script](#scripts). The type of a task can't be changed afterwards.
 
 For snapshots, **Snapshots to keep for each dataset** sets how many are kept. After each new snapshot, the older ones **made by this task** are deleted. Snapshots you made yourself, those made by backups and those made by other tasks are never deleted. A dataset's child datasets are not included: tick each one you want. The top level of a pool isn't offered, only the datasets inside it.
+
+### TRIM
+
+Tick the pools to trim. Only ZFS pools are offered: the NAS's operating system already trims its other file systems, such as ext4, every week.
+
+On the first Sunday of every month, shortly after midnight, the system also trims by itself the pools made **only of NVMe SSDs**, unless a pool is set otherwise. Other pools, including pools of SATA SSDs, are not trimmed unless configured. Those TRIMs don't appear in the task history. If a TRIM is already running or paused when a task starts, the task leaves that pool alone.
+
+In a pool that mixes disks, only those that support TRIM are trimmed. Spare and cache disks are not included. **A pool where no disk supports TRIM, such as a pool of hard drives, makes the task fail.**
+
+The task stays **In progress** until the TRIM has ended.
+
+### SMART self-tests
+
+| Setting | Meaning |
+|---|---|
+| **Test type** | **Short**: a quick check that takes a few minutes. **Long**: reads the whole disk and can take many hours. |
+| **Disks** | The disks to test. |
+
+The disk runs the test itself and stays usable, but may be slower while it does. The task stays **In progress** until every disk has reported its result. If a disk is already running a self-test, the task leaves it alone.
+
+Disks are recognized by their **serial number**, because a disk's name (such as `sdb`) can change when the NAS restarts. A disk that you add or replace is not tested until you tick it. A disk without a serial number isn't offered.
+
+**The task fails if a ticked disk can't be found or doesn't support self-tests**, as is usual for virtual disks. The window marks the disks that don't support them. Some USB enclosures hide a disk's SMART features. The other disks are still tested.
+
+A test that is aborted, for example because the NAS restarted, shows **Interrupted**. A test that the disk reports as failed shows **Failed**: back up your data and check that disk. This is separate from the [disk health alerts](Alerts-and-Activity), which UrsaNAS raises on its own.
+
+Don't schedule two self-tests of the same disk close together: while a long test is running, a short test of that disk is skipped.
 
 ### Scripts
 
@@ -65,19 +94,19 @@ The window shows the schedule in plain words and the date of the next run. Times
 
 Each task shows its schedule, its next run and its last result. The switch turns a task on or off, and the buttons let you **Run now**, see the **History**, **Edit** or **Delete**. While a script is running, **Run now** is replaced by **Stop**. Turning a task off doesn't stop a script that is already running, and changing a script doesn't affect the run in progress.
 
-Deleting a task also deletes its history. Snapshots it already made are kept, and a scrub already started goes on. A task whose script is running must be stopped before it can be deleted.
+Deleting a task also deletes its history. Snapshots it already made are kept, and a scrub, TRIM or self-test already started goes on. A task whose script is running must be stopped before it can be deleted.
 
 ## Results
 
 | Result | Meaning |
 |---|---|
-| **In progress** | The scrub or the script was started and isn't finished yet. A scrub can take many hours. |
-| **Success** | The work is finished and was checked. A scrub shows this only once it has ended without errors, and a script once it has ended with exit code 0. |
+| **In progress** | The scrub, TRIM, self-test or script was started and isn't finished yet. A scrub or a long self-test can take many hours. |
+| **Success** | The work is finished and was checked. A scrub shows this only once it has ended without errors, a TRIM once it has completed, a self-test once every disk has passed, and a script once it has ended with exit code 0. |
 | **Failed** | Something went wrong, including a script that ran past its time limit. Open the history and click the line to see the details. |
-| **Skipped** | The previous run wasn't finished, or a scrub was already running. |
+| **Skipped** | The previous run wasn't finished, or a scrub, TRIM or self-test was already running. |
 | **Missed** | The task couldn't run at its time. |
-| **Cancelled** | The scrub or the script was stopped before the end. |
-| **Interrupted** | The end of the work couldn't be observed, for example because UrsaNAS was restarted while a script was running. |
+| **Cancelled** | The scrub, TRIM or script was stopped before the end. |
+| **Interrupted** | The end of the work couldn't be observed, for example because UrsaNAS was restarted while a script was running, or because a self-test was aborted. |
 
 For a script, clicking a line shows its **output**: what it displayed, including error messages. It appears once the script has finished, and only the last 64 KB are kept (`[…]` shows that the beginning was cut).
 
