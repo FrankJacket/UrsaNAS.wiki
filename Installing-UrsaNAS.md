@@ -14,6 +14,10 @@ If you'd rather not install Linux and then UrsaNAS in two steps, you can build a
 
 Keep in mind that this installation **erases the system disk**, so use a machine or a virtual machine that you can erase.
 
+## ARM64 machines
+
+UrsaNAS is published and supported for x86 only. To try it on an ARM64 machine, such as a Raspberry Pi, you have to build it yourself, and some features are missing: see **[Building for ARM64 (unsupported)](Building-for-ARM64)**.
+
 ## Next
 
 Once the installer finishes and prints an address, continue with **[Getting Started](Getting-Started)** to sign in and start setting things up.

@@ -3,6 +3,7 @@
 **Start here**
 - [Getting Started](Getting-Started)
 - [Installing UrsaNAS](Installing-UrsaNAS)
+- [Building for ARM64 (unsupported)](Building-for-ARM64)
 
 **Using UrsaNAS**
 - [The Desktop](The-Desktop)
