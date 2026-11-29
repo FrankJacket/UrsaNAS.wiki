@@ -23,6 +23,7 @@ Everything is reached from the **[desktop](The-Desktop)**: one icon per feature,
 | **[Backups](Backups)** | Copying your files to an external disk, automatically. |
 | **[Remote Storage](Remote-Storage)** | Connecting the NAS to another server or to an online storage service. |
 | **[Virtual Machines](Virtual-Machines)** | Running a full extra computer (with its own operating system) on the NAS. |
+| **[LXC Containers](LXC-Containers)** | Running a lightweight extra Linux system on the NAS. |
 | **[Docker Apps](Docker-Apps)** | Running small ready-made applications on the NAS. |
 | **[Network](Network)** | Checking and adjusting how the NAS connects to your network. |
 | **[Alerts and Activity](Alerts-and-Activity)** | Being notified when something needs attention, and seeing what changed recently. |

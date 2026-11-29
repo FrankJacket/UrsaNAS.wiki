@@ -10,6 +10,7 @@ Backups and system updates keep their own schedules: see [Backups](Backups) and 
 - **Pool scrub** — reads all the data of one or more ZFS pools and checks that it is still intact.
 - **Pool TRIM** — tells the SSDs of one or more ZFS pools which space is no longer used, which helps them keep their speed. See [TRIM](#trim).
 - **SMART self-test** — asks one or more disks to test themselves. See [SMART self-tests](#smart-self-tests).
+- **Container export** — saves one or more LXC containers, each in an archive file. See [Container exports](#container-exports).
 - **Custom script** — runs a Bash script that you write. See [Scripts](#scripts).
 
 > **Your pools are already scrubbed once a month.** The NAS's operating system does it by itself on the second Sunday of every month, shortly after midnight, even without any task. Create a scrub task if you want to scrub more often or at another time. The system's own scrubs don't appear in the task history and don't raise task alerts. If a scrub is already running when a task starts, the task leaves that pool alone.
@@ -20,7 +21,7 @@ Click **New task**, give it a name, then fill in the two tabs.
 
 ### Task
 
-Choose the **Type**, then tick the datasets, pools or disks, or write your [script](#scripts). The type of a task can't be changed afterwards.
+Choose the **Type**, then tick the datasets, pools, disks or containers, or write your [script](#scripts). The type of a task can't be changed afterwards.
 
 For snapshots, **Snapshots to keep for each dataset** sets how many are kept. After each new snapshot, the older ones **made by this task** are deleted. Snapshots you made yourself, those made by backups and those made by other tasks are never deleted. A dataset's child datasets are not included: tick each one you want. The top level of a pool isn't offered, only the datasets inside it.
 
@@ -50,6 +51,23 @@ Disks are recognized by their **serial number**, because a disk's name (such as 
 A test that is aborted, for example because the NAS restarted, shows **Interrupted**. A test that the disk reports as failed shows **Failed**: back up your data and check that disk. This is separate from the [disk health alerts](Alerts-and-Activity), which UrsaNAS raises on its own.
 
 Don't schedule two self-tests of the same disk close together: while a long test is running, a short test of that disk is skipped.
+
+### Container exports
+
+| Setting | Meaning |
+|---|---|
+| **Containers** | The containers to export. The box in the header ticks all those listed. A container created later is not added by itself. |
+| **Destination folder** | A folder in a share, on a mounted drive or on remote storage: type its complete path, or click the folder icon. |
+| **Archives to keep for each container** | 3 by default. |
+
+The containers are exported **one at a time**, in the same way as [by hand](LXC-Containers#exporting-and-restoring-a-container): a running container is shut down, exported, then started again before the next one. A stopped container stays stopped. If another export or a restore is running, the task waits for it to end.
+
+After each successful export, the older archives of that container **made by this task** in that folder are deleted. The names of these archives end with `_auto-` and a mark of the task, such as `web_2026-11-29_020000_auto-1a2b3c4d.lxc.tar.zst`. Archives you made by hand, those of other tasks and other files are never deleted. A new archive is written before the older ones are deleted, so the destination needs room for one more than the number to keep.
+
+- If a container fails, the others are still exported, and the task shows **Failed**. This includes a container that does not shut down, one that cannot be started again, one that no longer exists and old archives that cannot be deleted.
+- **Stop** cancels the export in progress and those still to come. A container that was shut down for it is started again.
+- Cancelling the export from the **LXC containers** window only cancels that container: the task goes on with the next one.
+- An archive you rename or move is no longer deleted. If you delete the task, or change its destination folder, the archives it already made stay where they are.
 
 ### Scripts
 
@@ -92,21 +110,21 @@ The window shows the schedule in plain words and the date of the next run. Times
 
 ## Using the list
 
-Each task shows its schedule, its next run and its last result. The switch turns a task on or off, and the buttons let you **Run now**, see the **History**, **Edit** or **Delete**. While a script is running, **Run now** is replaced by **Stop**. Turning a task off doesn't stop a script that is already running, and changing a script doesn't affect the run in progress.
+Each task shows its schedule, its next run and its last result. The switch turns a task on or off, and the buttons let you **Run now**, see the **History**, **Edit** or **Delete**. While a script or a container export is running, **Run now** is replaced by **Stop**. Turning a task off doesn't stop a script that is already running, and changing a script doesn't affect the run in progress.
 
-Deleting a task also deletes its history. Snapshots it already made are kept, and a scrub, TRIM or self-test already started goes on. A task whose script is running must be stopped before it can be deleted.
+Deleting a task also deletes its history. Snapshots it already made are kept, and a scrub, TRIM or self-test already started goes on. The archives made by a container export task are kept. A task whose script or container export is running must be stopped before it can be deleted.
 
 ## Results
 
 | Result | Meaning |
 |---|---|
-| **In progress** | The scrub, TRIM, self-test or script was started and isn't finished yet. A scrub or a long self-test can take many hours. |
+| **In progress** | The scrub, TRIM, self-test, script or export was started, or an export is waiting for its turn, and isn't finished yet. A scrub or a long self-test can take many hours. |
 | **Success** | The work is finished and was checked. A scrub shows this only once it has ended without errors, a TRIM once it has completed, a self-test once every disk has passed, and a script once it has ended with exit code 0. |
 | **Failed** | Something went wrong, including a script that ran past its time limit. Open the history and click the line to see the details. |
 | **Skipped** | The previous run wasn't finished, or a scrub, TRIM or self-test was already running. |
 | **Missed** | The task couldn't run at its time. |
-| **Cancelled** | The scrub, TRIM or script was stopped before the end. |
-| **Interrupted** | The end of the work couldn't be observed, for example because UrsaNAS was restarted while a script was running, or because a self-test was aborted. |
+| **Cancelled** | The scrub, TRIM, script or export was stopped before the end. |
+| **Interrupted** | The end of the work couldn't be observed, for example because UrsaNAS was restarted while a script was running, because a self-test was aborted, or because the agent was restarted during a container export. |
 
 For a script, clicking a line shows its **output**: what it displayed, including error messages. It appears once the script has finished, and only the last 64 KB are kept (`[…]` shows that the beginning was cut).
 

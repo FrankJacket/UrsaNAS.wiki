@@ -79,7 +79,7 @@ The installer warns you that ARM64 is not officially supported; this is expected
 
 When it finishes, it prints the address of the interface. Open it in a browser and **create the first administrator right away**, then continue with [Getting Started](Getting-Started).
 
-> Install from the package you built. The one-line installation command of [Install.md](https://github.com/FrankJacket/UrsaNAS/blob/master/Install.md) downloads a published x86 package, so on ARM64 it refuses to continue. The installation ISO is for x86 only.
+> Install from the package you built. The one-line installation command of [Install.md](https://github.com/FrankJacket/UrsaNAS/blob/master/Install.md) downloads a published x86 package, so on ARM64 it refuses to continue.
 
 ## Updating
 

@@ -22,6 +22,7 @@
 
 **Running software**
 - [Virtual Machines](Virtual-Machines)
+- [LXC Containers](LXC-Containers)
 - [Docker Apps](Docker-Apps)
 
 **The NAS itself**

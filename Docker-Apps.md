@@ -25,7 +25,17 @@ Each container is a row you can **expand**. The collapsed row shows its name, im
 
 - the **ports** it publishes to the NAS (if it publishes none, the page tells you to reach it by its IP address);
 - for each **network** it is connected to: the network name, its **IP address**, the gateway and the MAC address (and the IPv6 address if it has one). A stopped container has no address yet and shows `--`;
-- the buttons to **Stop**, **Restart**, **Edit**, see the **Logs** or **Delete** it.
+- the buttons to **Stop**, **Restart**, open a **[Terminal](#terminal-of-a-container)**, **Edit**, see the **Logs** or **Delete** it.
+
+## Terminal of a container
+
+**Terminal** opens a command line inside a **running** container. It opens in the Docker window, with a button to go back to the containers; **Open the terminal in a new window** opens it in a separate window instead. Both are greyed out while the container does not run.
+
+- The command line is `bash` if the container has it, otherwise `sh`. Some images contain no command line at all: the terminal then cannot be used with them.
+- You are signed in as the account the image runs as. This is often the administrator (**root**), but not always.
+- Closing the terminal ends the command line and the commands running in it. A command started with `nohup` keeps running.
+- Opening and closing a terminal are recorded in the [audit log](Alerts-and-Activity).
+- Anything you change inside the container, outside its storage locations, is lost when the container is recreated, for example by an update.
 
 ## Creating or editing a container
 
@@ -34,7 +44,7 @@ The container dialog is split into collapsible sections; only one is open at a t
 1. **Settings** — the image, the name, the network and the restart policy.
 2. **Ports** — which port of the NAS leads to which port of the container.
 3. **Environment variables**
-4. **Storage locations** — NAS folders or Docker volumes mapped inside the container.
+4. **Storage locations** — NAS folders or Docker volumes mapped inside the container. Type the path of the folder (for example `/srv/nas/photos`) or the name of a Docker volume, or click the folder icon to choose a folder (right-click a folder in that window to create a new one inside it). A path must exist on the NAS; you can also type the path of a single file.
 5. **Capabilities** — the Linux rights granted to the container.
 
 ## Creating or editing a stack
