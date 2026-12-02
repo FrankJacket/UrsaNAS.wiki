@@ -56,6 +56,80 @@ The stack dialog has two tabs:
 
 Both files are saved together by **Save** or **Save and start**.
 
+### Network settings of a stack (address, gateway, DNS)
+
+UrsaNAS has no form for the IP address of a Docker container: you set it in the compose file of a stack. Docker does the rest. Two recipes cover most needs.
+
+**A fixed address on a private network.** The container keeps the same address inside a network of its own, and you reach it through the ports you publish. Choose a subnet that no other network of the NAS or of your home uses (the **Networks** tab lists the existing ones); Docker refuses a subnet that overlaps another.
+
+```yaml
+services:
+  web:
+    image: nginx:1.27
+    ports:
+      - "8081:80"                      # not 8080: UrsaNAS itself uses it
+    networks:
+      appnet:
+        ipv4_address: 172.28.0.10      # inside the subnet below
+    dns:
+      - 192.168.1.1                    # name servers of the container
+    dns_search:
+      - home.lan                       # completes short names
+
+networks:
+  appnet:
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
+          gateway: 172.28.0.1          # the NAS's side of this network
+```
+
+**An address on your real network.** With a `macvlan` network, the container appears on your home network as a separate machine, with an address, a gateway and DNS servers of that network. No port needs to be published.
+
+```yaml
+services:
+  web:
+    image: nginx:1.27
+    hostname: web
+    mac_address: "02:42:c0:a8:01:32"   # optional: a fixed hardware address
+    networks:
+      lan:
+        ipv4_address: 192.168.1.50
+    dns:
+      - 192.168.1.1
+    dns_search:
+      - home.lan
+
+networks:
+  lan:
+    driver: macvlan
+    driver_opts:
+      parent: eth0                     # the NAS interface, as the Network page names it
+    ipam:
+      config:
+        - subnet: 192.168.1.0/24       # your real network
+          gateway: 192.168.1.1         # your router
+          ip_range: 192.168.1.192/28   # optional: where Docker picks addresses itself
+```
+
+Keep in mind:
+
+- The **address** must belong to the **subnet**, and the **gateway** is an address of the same network. For a real network, the subnet and the gateway are those of your router, and the address must be one that no other device uses and that your router's DHCP does not hand out.
+- `parent` is the name of an interface shown in [Network](Network): a network card, or a bridge if the NAS has one. A Wi-Fi interface usually does not work with macvlan.
+- Docker allows **one macvlan network per interface**: a second one on the same `parent` is refused ("already using parent interface"). Put all the containers of that interface on the same network, created in the **Networks** tab and shared as shown below, or use another interface.
+- As the **Networks** tab explains, the NAS itself cannot reach a macvlan container through the interface it is attached to: use another computer.
+- `dns` replaces the name servers the container would get from the NAS. `dns_search` is the domain added to short names, as in the Search domain of an [LXC container](LXC-Containers#changing-a-containers-settings).
+- To share one network between several stacks, create it first in the **Networks** tab, then use it in each stack with `external: true`:
+
+  ```yaml
+  networks:
+    lan:
+      external: true
+  ```
+
+  Here `lan` must be the exact name of the network in the **Networks** tab.
+- A change of address is applied when the stack's containers are recreated: use **Save and start**, or **Rebuild**. Anything written inside a container itself is lost then, as for any [update](#updating-applications).
+
 ## Updating applications
 
 UrsaNAS can tell you when a newer version of an image has been published. It never updates anything by itself: you decide when.

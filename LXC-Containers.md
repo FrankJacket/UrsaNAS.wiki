@@ -65,7 +65,15 @@ Stop the container first to change these:
 
 - **Memory limit**: the most memory the container can use, in MB. With a limit, the container cannot make up for it with swap space, so a program inside it that runs out of memory is stopped.
 - **Processor limit**: how many processors' worth of computing time the container can use. Programs inside it still see all the NAS's processors.
-- **Network**: switch between the private network and a bridge. The network card keeps its address (MAC), but the container's IP address usually changes.
+- **Network**: switch between the private network and a bridge. The network card keeps its address (MAC), but the container's IP address usually changes, unless you gave it a fixed one (see below).
+- **IP address**: **Automatic (DHCP)** is how every container starts. Choose **Manual** to give it a fixed IPv4 address. Fill in the **IPv4 address**, the **Prefix length** (24 means 255.255.255.0), the **Gateway** (leave it empty if the container only needs to reach its own network) up to three **DNS servers**, separated by commas, and the **Search domain**. The search domain completes short names: with `home.lan`, `printer` is looked up as `printer.home.lan`. Names ending in `.local` are only looked up on the network if a search domain is set, so fill it in if you use such names. Automatic (DHCP) gives all of this by itself; the window suggests the domain of the NAS.
+
+**Fixed IP address.** UrsaNAS writes the address in the container's own network files, and the container uses it from its next start. The first time, it keeps the original file next to the new one (with `.ursanas-orig` added to its name), and puts it back when you choose **Automatic (DHCP)** again.
+
+- Choose an address of the network the container is connected to, and that no other device uses. When you choose **Manual**, the window suggests the prefix length, the gateway and the DNS server of that network (for a bridge, those of the NAS's own network; for the private network, the NAS itself), and shows the network under the address. If the address you type is not on that network, a warning appears: it does not stop you from saving.
+- If you change the container's network, change its address too.
+- This works for the images that set their network with `systemd-networkd` or netplan (Debian, Ubuntu and similar) and for Alpine. For any other system, the choice is not offered: set the address inside the container, with its terminal.
+- If you edit these files yourself inside the container, UrsaNAS does not see it; choosing a setting replaces the file.
 
 Leave a limit or size empty for no limit. Containers that were not created by UrsaNAS show their summary only.
 

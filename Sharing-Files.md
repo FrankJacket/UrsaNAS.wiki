@@ -20,7 +20,7 @@ To offer a share over **NFS**, switch it on in the **General** tab and list at l
 
 Once created, a share shows up on the network under its name. How you open it depends on the device:
 
-- **Windows**: open File Explorer and type `\\<NAS address>\<share name>`.
+- **Windows**: open File Explorer and type `\\<NAS address>\<share name>`. The NAS also appears by itself in the **Network** section of File Explorer, under its name, as long as SMB is switched on and Windows has network discovery turned on for your network (the *Private* profile). It can take a minute to show up.
 - **macOS**: in Finder, use *Go → Connect to Server* and type `smb://<NAS address>/<share name>`.
 - **Linux, phones, media players**: look for "network drive" or "SMB" in the device's file browser.
 
@@ -30,7 +30,7 @@ You'll be asked for the username and password of a [user account](Accounts) that
 
 The **Services** page lists the three ways a device can connect to your shares:
 
-- **SMB** is what Windows, macOS and most modern devices use — it's always on.
+- **SMB** is what Windows, macOS and most modern devices use — it's always on. Switching it off also stops the announcement of the NAS in the Network window of Windows.
 - **NFS** is mainly used by Linux and Unix systems.
 - **FTP** is an older, simple way to transfer files, useful for devices or software that only support it.
 
