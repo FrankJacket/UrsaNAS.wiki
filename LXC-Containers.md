@@ -63,6 +63,7 @@ These apply at once, even while the container runs:
 
 Stop the container first to change these:
 
+- **Storage location**: the folder that holds the container's files (not shown for a container in a ZFS dataset). Use it after the drive was mounted somewhere else, or after you moved the files yourself: type the new folder or click the folder icon. UrsaNAS copies nothing: the files must already be there, in a folder that contains `etc`, on a mounted drive.
 - **Memory limit**: the most memory the container can use, in MB. With a limit, the container cannot make up for it with swap space, so a program inside it that runs out of memory is stopped.
 - **Processor limit**: how many processors' worth of computing time the container can use. Programs inside it still see all the NAS's processors.
 - **Network**: switch between the private network and a bridge. The network card keeps its address (MAC), but the container's IP address usually changes, unless you gave it a fixed one (see below).
@@ -85,6 +86,7 @@ You can give a container access to folders of your NAS, for example so that a me
 2. Check the **Path in the container**: the place where the folder appears inside the container. UrsaNAS suggests `/mnt/` followed by the folder's name.
 3. Check **Read only** if the container must not change the files.
 
+- Click **Edit** on a line to change its folder, its path in the container or its access in one step. If the new folder is refused, the line stays as it was.
 - Remote storage cannot be used.
 - The folder must be on a disk formatted in ext4, XFS, Btrfs or ZFS (not exFAT or NTFS).
 - Neither the folder nor the folders above it, inside the share or the drive, may be links.

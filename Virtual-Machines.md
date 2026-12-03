@@ -14,6 +14,17 @@ Click **Create a machine**, give it processors, memory and disk space, and point
 
 The **Virtual machines** window shows the list of your machines. Open a machine to see its details, and open its console, all without leaving the window: a back button takes you to the previous screen. A machine's details are split into tabs — **Summary**, **Hardware**, **Options** and **Snapshots** — and a long tab scrolls inside the window while the tabs stay in place.
 
+## Disks and drives
+
+The **Hardware** tab lists the machine's disks and drives. Stop the machine first, then:
+
+- **Add a disk** creates a new disk of the size you choose. To use a disk image that already exists (for example one you moved or copied from elsewhere), fill in **Existing disk image (.qcow2)** with its path, or click the folder icon to choose it: the machine then uses that file and no new disk is created.
+- **Change the file** (on a hard disk) makes the disk use another `.qcow2` file. Use it after moving the file, for example when its drive is now mounted somewhere else. UrsaNAS does not copy anything: move or copy the file first, then choose it.
+- **Resize** makes a disk bigger (never smaller); the system inside must then extend its partition.
+- **Remove** takes a disk away from the machine. Its file is only deleted when UrsaNAS created it in its own disk folder; an image you chose on a drive is never deleted.
+
+The image file must be a `.qcow2` file on a mounted drive. At every start, UrsaNAS opens the folders above the image just enough for the virtual machine to reach it; their content stays as private as before.
+
 ## Using a machine
 
 - **Console** opens a screen for the machine, so you can see and interact with it as if you were sitting in front of it.
