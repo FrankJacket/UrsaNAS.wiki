@@ -15,6 +15,10 @@ Each disk's **Self-test** field shows the test in progress, or the result of the
 
 A test started here isn't kept in a task history and raises no alert, even if it fails: check the result on this page. To test your disks regularly and be alerted, create a [scheduled task](Scheduled-Tasks#smart-self-tests).
 
+### Where a disk is mounted
+
+A disk mounted **at every start** appears under `/storage/<name>`. A disk mounted for the current session only (a backup disk, a USB key) appears under `/mnt/<name>`. Disks that an earlier version of UrsaNAS mounted under `/mnt` stay there and keep working; nothing is moved.
+
 ### Labels
 
 A partition keeps the **label** you gave it when you formatted it, and the Disks page shows it. Everywhere else in UrsaNAS where you choose a disk (shares, folders, backups, containers, virtual machines), the disk is named by its label, or by its partition name (for example `sdb1`) when it has none. ZFS pools are not concerned: they keep their pool name.
