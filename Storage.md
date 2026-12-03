@@ -15,6 +15,12 @@ Each disk's **Self-test** field shows the test in progress, or the result of the
 
 A test started here isn't kept in a task history and raises no alert, even if it fails: check the result on this page. To test your disks regularly and be alerted, create a [scheduled task](Scheduled-Tasks#smart-self-tests).
 
+### Labels
+
+A partition keeps the **label** you gave it when you formatted it, and the Disks page shows it. Everywhere else in UrsaNAS where you choose a disk (shares, folders, backups, containers, virtual machines), the disk is named by its label, or by its partition name (for example `sdb1`) when it has none. ZFS pools are not concerned: they keep their pool name.
+
+To change a label, open the partition's **…** menu and choose **Change the label** (1 to 11 letters, digits, `_` or `-`). The data and the folder where the partition is mounted do not change: shares and backups keep working. It is available for ext4, Btrfs and exFAT partitions mounted by UrsaNAS (an exFAT partition must be unmounted first), and it is refused if `/etc/fstab` refers to the old label.
+
 A disk already used by the system, or already part of a pool, is marked as such and most of these actions are unavailable for it — that's expected.
 
 ## ZFS pools
