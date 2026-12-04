@@ -6,8 +6,8 @@ A backup job copies chosen folders to an external disk on a schedule, so you sti
 
 1. Plug an external disk into the NAS.
 2. Click **New backup job** and give it a name. The job's settings are split into four tabs:
-   - **What to back up** — pick shares, folders or individual files, across all your shares. Here you can also turn on copying from a ZFS snapshot (so files that change during the copy are copied consistently), verifying each copied file, and list files or folders to skip.
-   - **Where to copy** — the backup disk and the folder on it.
+   - **What to back up** — click **Choose what to back up** and tick drives, folders or individual files. The window lists the drives of the NAS (internal ones too) and the root of each ZFS pool, named after the pool; open them to reach any folder or file, whatever its location. Here you can also turn on copying from a ZFS snapshot (so files that change during the copy are copied consistently), verifying each copied file, and list files or folders to skip.
+   - **Where to copy** — the backup disk and the folder on it. Only external disks and remote storage are offered: the permanent drives (mounted under `/storage`) and the ZFS pools hold your data and are not backup destinations.
    - **Schedule** — when the job runs (see **Running it** below).
    - **Retention** — how long deleted and replaced files are kept (see the end of this page).
 3. The card for your new job will show the disk as **"Disk not initialised"**. Click **Initialise the disk** — this marks the disk as the one this job backs up to, so UrsaNAS can recognise it later. It doesn't erase anything already on it.

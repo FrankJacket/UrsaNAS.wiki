@@ -15,7 +15,7 @@ In the **Containers** section, click **Create a container**, then choose:
 - **Network**:
   - **Private network (NAT)**: the container can reach your network and the Internet, but your other devices cannot connect to it directly.
   - **Bridge**: the container joins your home network with its own address, like another computer. This choice appears only if the NAS already has a network bridge.
-- **Storage location**: where the container's files are kept — the system disk, another mounted disk (formatted in ext4, XFS or Btrfs; not exFAT or NTFS), or a ZFS pool.
+- **Storage location**: where the container's files are kept — the system disk, a ZFS pool, or **A folder of a share or of a disk**: click the folder icon and choose the folder (a sub-folder can be created there). The container's folder is named after the container. The disk must be formatted in ext4, XFS, Btrfs or ZFS, not exFAT or NTFS.
 - **Privileged container**: leave it unchecked unless you need it. By default, the administrator account inside a container has no special rights on the NAS itself. In a privileged container it has almost the same rights as on the NAS, so only use it for software you trust.
 
 The new container is stopped. Click **Start** to run it.
@@ -82,7 +82,7 @@ Leave a limit or size empty for no limit. Containers that were not created by Ur
 
 You can give a container access to folders of your NAS, for example so that a media server inside it reads your photos or videos. Stop the container, open its page, go to the **NAS folders** tab and click **Add a folder**.
 
-1. In **Folder of the NAS**, type the full path of the folder (for example `/srv/nas/photos`), or click the folder icon. A window like the file manager opens: choose **Shares** or **Mounted drives**, open the folders, select the one you want and click **Choose**. Right-click a folder to create a new one inside it. Files are shown to help you recognise the folders. UrsaNAS checks a typed path as soon as you leave the field.
+1. In **Folder of the NAS**, type the full path of the folder (for example `/srv/nas/photos`), or click the folder icon. A window like the file manager opens: choose **Shares** or **Drives**, open the folders, select the one you want and click **Choose**. Right-click a folder to create a new one inside it. Files are shown to help you recognise the folders. UrsaNAS checks a typed path as soon as you leave the field.
 2. Check the **Path in the container**: the place where the folder appears inside the container. UrsaNAS suggests `/mnt/` followed by the folder's name.
 3. Check **Read only** if the container must not change the files.
 
@@ -105,19 +105,19 @@ A folder can include the files of containers stored on the same disk (folder `ur
 
 ## Snapshots
 
-A snapshot keeps a container's files as they are at that moment, so that you can go back to them, for example before an update. Snapshots are only available for containers stored in a **ZFS pool**. They are almost instant, and only take space as the files change.
+A snapshot keeps a container's files as they are at that moment, so that you can go back to them, for example before an update. They work for every container. In a **ZFS pool** a snapshot is almost instant and only takes space as the files change. In a folder, a snapshot is a copy of the container's files kept in an `ursanas-snapshots` folder next to them: instant and almost free on Btrfs and XFS, a full copy elsewhere.
 
 Open the container's page and go to the **Snapshots** tab:
 
 - **Take a snapshot**: give it a name, without spaces. You can do this while the container runs; the snapshot is then like its files after a power cut, so a database inside it may have to repair itself after a restore.
-- **Restore**: stop the container first. Its files go back to the snapshot, and **everything done since is lost**. If you restore an older snapshot, **the more recent ones are deleted**: the confirmation lists them.
+- **Restore**: stop the container first. Its files go back to the snapshot, and **everything done since is lost**. In a ZFS pool, if you restore an older snapshot, **the more recent ones are deleted**: the confirmation lists them. In a folder, the other snapshots are kept.
 - **Delete**: removes the snapshot. The container itself does not change.
 
 Keep in mind:
 
 - A snapshot holds the files only. Restoring it does not change the container's settings (memory, processors, network, start at boot).
-- Snapshots do not count in the container's maximum size, but they use space in the pool.
-- A snapshot is **not a backup**: it is stored in the same pool as the container.
+- In a ZFS pool, snapshots do not count in the container's maximum size, but they use space in the pool.
+- A snapshot is **not a backup**: it is stored with the container, on the same pool or disk.
 - A snapshot that was protected or cloned with ZFS commands on the NAS is not deleted by UrsaNAS.
 - **Deleting a container also deletes its snapshots.**
 

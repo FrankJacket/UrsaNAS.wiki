@@ -7,7 +7,7 @@ The **File Manager** lets you browse your files directly from the web interface,
 Use the **Source** selector at the top to switch between:
 
 - **Shares** — the folders you've shared (see [Sharing Files](Sharing-Files)).
-- **Mounted drives** — disks plugged into the NAS that aren't part of a share.
+- **Drives** — the disks of the NAS (internal and external) that aren't part of a share.
 - **Remote** — storage connected from [Remote Storage](Remote-Storage).
 
 ## What you can do
@@ -15,7 +15,7 @@ Use the **Source** selector at the top to switch between:
 Select a file or folder, then use the toolbar above the list:
 
 - **New folder** — create a sub-folder.
-- **Rename**, **Move**, **Copy**, **Delete** — the usual file operations.
+- **Rename**, **Move**, **Copy**, **Delete** — the usual file operations. Deleting a folder or a file asks for a simple confirmation; nothing has to be typed.
 - **Permissions** — open the permissions of the selected folder; see **[Advanced Permissions](Advanced-Permissions)**.
 
 The list shows each item's **Created on** date, **Modified** date, **Size** and **Owner** (the person who created it; items made from this web interface show *Web interface*).
