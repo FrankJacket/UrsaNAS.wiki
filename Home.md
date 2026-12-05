@@ -16,7 +16,7 @@ Everything is reached from the **[desktop](The-Desktop)**: one icon per feature,
 |---|---|
 | **[The Desktop](The-Desktop)** | How the desktop, its windows, the taskbar and the top bar work. |
 | **[Appearance](Appearance)** | Choosing colours, light or dark theme, and a wallpaper. |
-| **[Storage](Storage)** | Preparing the disks that hold your files, and organising them into pools and folders. |
+| **[Storage](Storage)** | Preparing the disks that hold your files, and organising them into volumes (and ZFS pools). |
 | **[Sharing Files](Sharing-Files)** | Making a folder available to your other devices over the network. |
 | **[File Manager](File-Manager)** | Browsing, moving and organising your files from the browser itself. |
 | **[Accounts](Accounts)** | Who can sign in to this interface, and who can access your shared folders. |

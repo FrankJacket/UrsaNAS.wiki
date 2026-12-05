@@ -4,13 +4,13 @@ A **share** makes a folder on the NAS reachable from your other devices over the
 
 ## Creating a share
 
-On the **Shares** page, click **Add a share**. Give it a name, point it at a folder (a dataset you created under [Storage](Storage), another disk, or a fresh folder), and choose how open it is:
+On the **Shares** page, click **Add a share**. Give it a name, choose the **Volume** it is made on, and choose how open it is. A share exposes the root of a [volume](Storage#volumes): it never creates storage, so create the volume first. A volume can be used by one share:
 
 - **Read-only**: anyone it's shared with can see and download files, but not change them.
 - **Read/write**: they can also add, change and delete files.
 - **Advanced permissions**: instead of one setting for everyone, you decide exactly who can do what. See **[Advanced Permissions](Advanced-Permissions)**.
 
-A share's settings are in one dialog with two tabs: **General** (name, folder, description, NFS and FTP) and **Permissions**. A new share starts with advanced permissions, so after **Save** the dialog stays open on the **Permissions** tab: a brand-new share isn't accessible to anyone yet. To change the permissions of an existing share later, click its **Advanced permissions** badge in the list (it opens the **Permissions** tab), or **Edit**.
+A share's settings are in one dialog with two tabs: **General** (name, volume, description, NFS and FTP) and **Permissions**. A new share starts with advanced permissions, so after **Save** the dialog stays open on the **Permissions** tab: a brand-new share isn't accessible to anyone yet. To change the permissions of an existing share later, click its **Advanced permissions** badge in the list (it opens the **Permissions** tab), or **Edit**.
 
 Advanced permissions need a file system that can store them: ext4, XFS, Btrfs and ZFS can, **exFAT, NTFS and FAT cannot**. A share on one of those keeps the simple mode, with a list of allowed users and a **Read-only** switch on the **Permissions** tab.
 

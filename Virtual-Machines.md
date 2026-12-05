@@ -10,7 +10,7 @@ This page will tell you if something needs to be enabled first — for example, 
 
 Click **Create a machine**, give it processors, memory and disk space, and point it at an installation image (an `.iso` file) for the operating system you want to install. The new machine starts up from that image, just like a brand-new physical computer would — you install its operating system the normal way, through its own console.
 
-**Disk storage** opens the folder window: choose the folder, on a drive or in a share, where the disk file (`.qcow2`) is created, and create a new sub-folder there if you need one. The installation image is used where it is: it is not copied next to the disk.
+**Disk storage** opens the folder window: choose the folder, on a [volume](Storage#volumes), where the disk file (`.qcow2`) is created, and create a new sub-folder there if you need one. The installation image is used where it is: it is not copied next to the disk.
 
 ## One window for everything
 

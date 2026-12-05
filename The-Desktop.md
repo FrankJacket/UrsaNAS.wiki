@@ -9,7 +9,7 @@ The icons are grouped by purpose:
 | Group | What's in it |
 |---|---|
 | **System** | Dashboard, Network, Terminal, Appearance, System settings |
-| **Storage** | Disks, ZFS pools, Datasets, Remote storage, Backups |
+| **Storage** | Volumes, Disks, ZFS (pools and snapshots), Remote storage, Backups |
 | **Sharing** | Shares, Services, File Manager |
 | **Virtualization** | Virtual machines, and Docker (only when Docker is installed and running) |
 | **Accounts** | Users (with their administrator role), Groups |

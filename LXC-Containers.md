@@ -15,7 +15,7 @@ In the **Containers** section, click **Create a container**, then choose:
 - **Network**:
   - **Private network (NAT)**: the container can reach your network and the Internet, but your other devices cannot connect to it directly.
   - **Bridge**: the container joins your home network with its own address, like another computer. This choice appears only if the NAS already has a network bridge.
-- **Storage location**: where the container's files are kept — the system disk, a ZFS pool, or **A folder of a share or of a disk**: click the folder icon and choose the folder (a sub-folder can be created there). The container's folder is named after the container. The disk must be formatted in ext4, XFS, Btrfs or ZFS, not exFAT or NTFS.
+- **Volume**: where the container's files are kept — the system disk, or one of your [volumes](Storage#volumes). The container gets its own folder, named after it, in the `ursanas-lxc` folder of the volume (UrsaNAS creates it); on a ZFS volume it gets its own dataset there. A volume formatted in exFAT or NTFS is not offered.
 - **Privileged container**: leave it unchecked unless you need it. By default, the administrator account inside a container has no special rights on the NAS itself. In a privileged container it has almost the same rights as on the NAS, so only use it for software you trust.
 
 The new container is stopped. Click **Start** to run it.
@@ -82,14 +82,14 @@ Leave a limit or size empty for no limit. Containers that were not created by Ur
 
 You can give a container access to folders of your NAS, for example so that a media server inside it reads your photos or videos. Stop the container, open its page, go to the **NAS folders** tab and click **Add a folder**.
 
-1. In **Folder of the NAS**, type the full path of the folder (for example `/srv/nas/photos`), or click the folder icon. A window like the file manager opens: choose **Shares** or **Drives**, open the folders, select the one you want and click **Choose**. Right-click a folder to create a new one inside it. Files are shown to help you recognise the folders. UrsaNAS checks a typed path as soon as you leave the field.
+1. In **Folder of the NAS**, type the full path of the folder (for example `/srv/nas/photos`), or click the folder icon. A window like the file manager opens: choose **Volumes**, open the folders, select the one you want and click **Choose**. Right-click a folder to create a new one inside it. Files are shown to help you recognise the folders. UrsaNAS checks a typed path as soon as you leave the field.
 2. Check the **Path in the container**: the place where the folder appears inside the container. UrsaNAS suggests `/mnt/` followed by the folder's name.
 3. Check **Read only** if the container must not change the files.
 
 - Click **Edit** on a line to change its folder, its path in the container or its access in one step. If the new folder is refused, the line stays as it was.
 - Remote storage cannot be used.
 - The folder must be on a disk formatted in ext4, XFS, Btrfs or ZFS (not exFAT or NTFS).
-- Neither the folder nor the folders above it, inside the share or the drive, may be links.
+- Neither the folder nor the folders above it, inside the volume, may be links.
 - **Remove** takes the access away. No file is deleted, and deleting the container does not delete the folder's files either. Container snapshots do not include these folders.
 
 **Who can do what.** Inside the folder, the account numbers of the container are those of the NAS, whatever the rights you set for each user of a share:
@@ -121,7 +121,7 @@ Keep in mind:
 - A snapshot that was protected or cloned with ZFS commands on the NAS is not deleted by UrsaNAS.
 - **Deleting a container also deletes its snapshots.**
 
-To take snapshots automatically, create a **ZFS snapshots** [scheduled task](Scheduled-Tasks) and tick the container's dataset (`<pool>/ursanas-lxc/<name>`). These snapshots appear in the container's list too.
+To take snapshots automatically, create a **ZFS snapshots** [scheduled task](Scheduled-Tasks) and tick the container's volume dataset (`<volume>/ursanas-lxc/<name>`). These snapshots appear in the container's list too.
 
 ## Exporting and restoring a container
 
@@ -129,7 +129,7 @@ To export containers at set times and keep only the latest archives, create a [s
 
 An export saves a whole container in **one file**, which you can keep on another disk or on remote storage, or take to another NAS. It works the same way wherever the container is stored.
 
-**To export**, open the container's page, click **Export** and choose the destination folder: in a share, on a mounted drive or on remote storage.
+**To export**, open the container's page, click **Export** and choose the destination folder: on a volume or on remote storage.
 
 - A running container is **shut down** during the export, then started again, even if the export fails or you cancel it. If it does not shut down in time, nothing is exported and it keeps running.
 - The file is named after the container and the date, for example `web_2026-11-29_020000.lxc.tar.zst`.

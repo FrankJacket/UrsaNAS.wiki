@@ -6,8 +6,7 @@ The **File Manager** lets you browse your files directly from the web interface,
 
 Use the **Source** selector at the top to switch between:
 
-- **Shares** — the folders you've shared (see [Sharing Files](Sharing-Files)).
-- **Drives** — the disks of the NAS (internal and external) that aren't part of a share.
+- **Volumes** — all your [volumes](Storage#volumes): disks, mirrors and ZFS datasets, by their name. A share is not a place of its own: to reach its files, open its volume.
 - **Remote** — storage connected from [Remote Storage](Remote-Storage).
 
 ## What you can do

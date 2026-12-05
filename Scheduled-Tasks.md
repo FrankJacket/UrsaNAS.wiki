@@ -6,7 +6,7 @@ Backups and system updates keep their own schedules: see [Backups](Backups) and 
 
 ## What a task can do
 
-- **ZFS snapshots** — takes a snapshot of one or more datasets, a picture of their files at that moment.
+- **ZFS snapshots** — takes a snapshot of one or more ZFS volumes, a picture of their files at that moment.
 - **Pool scrub** — reads all the data of one or more ZFS pools and checks that it is still intact.
 - **Pool TRIM** — tells the SSDs of one or more ZFS pools which space is no longer used, which helps them keep their speed. See [TRIM](#trim).
 - **SMART self-test** — asks one or more disks to test themselves. See [SMART self-tests](#smart-self-tests).
@@ -21,9 +21,9 @@ Click **New task**, give it a name, then fill in the two tabs.
 
 ### Task
 
-Choose the **Type**, then tick the datasets, pools, disks or containers, or write your [script](#scripts). The type of a task can't be changed afterwards.
+Choose the **Type**, then tick the volumes, pools, disks or containers, or write your [script](#scripts). The type of a task can't be changed afterwards.
 
-For snapshots, **Snapshots to keep for each dataset** sets how many are kept. After each new snapshot, the older ones **made by this task** are deleted. Snapshots you made yourself, those made by backups and those made by other tasks are never deleted. A dataset's child datasets are not included: tick each one you want. The top level of a pool isn't offered, only the datasets inside it.
+For snapshots, **Snapshots to keep for each volume** sets how many are kept. After each new snapshot, the older ones **made by this task** are deleted. Snapshots you made yourself, those made by backups and those made by other tasks are never deleted. A dataset's child datasets are not included: tick each one you want. The top level of a pool isn't offered, only the datasets inside it.
 
 ### TRIM
 
