@@ -15,8 +15,15 @@ Select a file or folder, then use the toolbar above the list:
 
 - **New folder** — create a sub-folder.
 - **Rename**, **Move**, **Copy**, **Delete** — the usual file operations. Deleting a folder or a file asks for a simple confirmation; nothing has to be typed.
-- **Permissions** — open the permissions of the selected folder; see **[Advanced Permissions](Advanced-Permissions)**.
+- **Permissions** — open the permissions of the selected folder; see **[Advanced Permissions](Advanced-Permissions)**. This works for any folder inside a share that uses advanced permissions, including a share made on a sub-folder of a volume.
+- **Share** / **Share settings** — see [Sharing folders](#sharing-folders) below.
 
 The list shows each item's **Created on** date, **Modified** date, **Size** and **Owner** (the person who created it; items made from this web interface show *Web interface*).
 
 Any folder marked **"Inheritance off"** has its own permissions, separate from its parent — a quick way to spot where access differs from the rest of a share.
+
+## Sharing folders
+
+A folder that is a share shows a chip with the share's name next to it. Click the chip, the **Share settings** button in the toolbar, or **Share settings** in the right-click menu to open the same dialog as on the [Shares](Sharing-Files) page: general settings, NFS and FTP, and **Permissions**. These also work on a folder inside a share, and open the share that contains it.
+
+To share a folder that is not part of a share yet, select it and click **Share** (or **Share this folder** in the right-click menu). The dialog opens with the volume and the folder already chosen; give the share a name and choose how open it is. The option is not offered for a folder that is inside a share, or that contains one, since shares cannot overlap.

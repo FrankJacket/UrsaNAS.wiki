@@ -4,7 +4,11 @@ A **share** makes a folder on the NAS reachable from your other devices over the
 
 ## Creating a share
 
-On the **Shares** page, click **Add a share**. Give it a name, choose the **Volume** it is made on, and choose how open it is. A share exposes the root of a [volume](Storage#volumes): it never creates storage, so create the volume first. A volume can be used by one share:
+On the **Shares** page, click **Add a share**. Give it a name, choose the **Volume** it is made on, and choose how open it is. A share exposes a folder of a [volume](Storage#volumes): it never creates storage, so create the volume first. Saving a new share creates a folder named after the share inside the volume, and that folder is the share. You can make several shares on one volume, each in its own folder. Two shares cannot overlap: a folder cannot be shared if it is inside another share or contains one. Shares made before this change keep sharing the whole volume.
+
+You can also share a folder that already exists, from the [File Manager](File-Manager#sharing-folders). Then no folder is created: the chosen one is the share.
+
+Choose how open the share is:
 
 - **Read-only**: anyone it's shared with can see and download files, but not change them.
 - **Read/write**: they can also add, change and delete files.
