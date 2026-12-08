@@ -27,7 +27,7 @@ Everything is reached from the **[desktop](The-Desktop)**: one icon per feature,
 | **[Docker Apps](Docker-Apps)** | Running small ready-made applications on the NAS. |
 | **[Network](Network)** | Checking and adjusting how the NAS connects to your network. |
 | **[Alerts and Activity](Alerts-and-Activity)** | Being notified when something needs attention, and seeing what changed recently. |
-| **[System Settings](System-Settings)** | Keeping UrsaNAS itself up to date, and backing up its configuration. |
+| **[System Settings](System-Settings)** | Keeping UrsaNAS itself up to date, setting its date and time, turning SSH on or off, and backing up its configuration. |
 | **[Scheduled Tasks](Scheduled-Tasks)** | Taking ZFS snapshots, maintaining your pools and disks, and running your own scripts on a schedule. |
 
 If something isn't working as expected, see **[Troubleshooting](Troubleshooting)**.

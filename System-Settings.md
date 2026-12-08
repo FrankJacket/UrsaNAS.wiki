@@ -1,6 +1,6 @@
 # System Settings
 
-This page is about keeping UrsaNAS itself healthy and up to date — not your files. It has three tabs: **Updates**, **Scheduling**, and **Configuration backup**.
+This page is about keeping UrsaNAS itself healthy and up to date — not your files. The list on the left of the window has five sections: **Updates**, **Scheduling**, **Date and time**, **Remote access**, and **Configuration backup**.
 
 ## Updates
 
@@ -19,7 +19,24 @@ Instead of checking and installing by hand, you can automate it here:
 - **Check for updates** — how often UrsaNAS looks for new versions on its own (daily, weekly, or never).
 - **Automatic installation** — whether UrsaNAS (and/or system software updates) should install what the last check found, on a day and time you choose. You can also allow it to restart the machine automatically afterwards, if a restart turns out to be needed.
 
-Times you set here are the NAS's own clock, shown at the top of this tab.
+Times you set here are the NAS's own clock, shown at the top of this section.
+
+## Date and time
+
+The NAS's clock is used for everything that runs on a schedule — update checks, [scheduled tasks](Scheduled-Tasks), backups. The current date and time of the NAS are shown at the top of this section.
+
+- **Time zone** — start typing a city or region (for example *Toronto* or *Paris*) and pick it from the list.
+- **Synchronize the clock with a time server (NTP)** — when it is on, the NAS keeps its clock right by itself over the Internet, and shows whether it is **Clock synchronized** or **Not synchronized yet**. This is the recommended setting.
+  - **Time servers** — leave this empty to use the system's default servers, or enter your own (for example a time server on your local network). Separate several servers with spaces.
+- **Set the clock by hand** — only when synchronization is off: choose the date and the time, then save. The clock is only changed if you touched the date or the time, so saving a new time zone alone never moves the clock.
+
+Click **Save** to apply the changes.
+
+## Remote access
+
+**Enable the SSH server** turns on or off the command-line access to the NAS from another computer (for example with `ssh` in a Windows terminal). Next to the switch, UrsaNAS shows whether SSH is **Running** or **Stopped**.
+
+Turning SSH off asks for a confirmation first: anyone who uses it, scripts included, loses that access. The web interface is not affected, so you can always come back here to turn SSH on again. If SSH is not installed on the NAS, this section says so and has no switch.
 
 ## Configuration backup
 
