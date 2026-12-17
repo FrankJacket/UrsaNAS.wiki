@@ -1,6 +1,6 @@
 # System Settings
 
-This page is about keeping UrsaNAS itself healthy and up to date — not your files. The list on the left of the window has five sections: **Updates**, **Scheduling**, **Date and time**, **Remote access**, and **Configuration backup**.
+This page is about keeping UrsaNAS itself healthy and up to date — not your files. The list on the left of the window has six sections: **Updates**, **Scheduling**, **Date and time**, **Remote access**, **Mobile app API**, and **Configuration backup**.
 
 ## Updates
 
@@ -9,6 +9,8 @@ Click **Check for updates** to see if a newer version of UrsaNAS is available, a
 ### Installing system updates
 
 Tick the system packages you want — the box in the table header selects or clears them all at once — then click **Update the selected packages**. While they install, a blue panel shows what is happening: the names of the packages being updated, a moving progress bar, and the latest lines the system prints as it downloads and installs each one. Some updates take several minutes, so you can leave the window open and watch; the list refreshes by itself when it's done.
+
+Packages that belong together are grouped under one friendly name (for example *QEMU*, *ZFS* or *Samba*), with the real package names listed below it.
 
 Some system updates are marked **"Manual only"**: these restart an important service or change the core of the system, so they're never installed automatically, only when you choose to.
 
@@ -37,6 +39,12 @@ Click **Save** to apply the changes.
 **Enable the SSH server** turns on or off the command-line access to the NAS from another computer (for example with `ssh` in a Windows terminal). Next to the switch, UrsaNAS shows whether SSH is **Running** or **Stopped**.
 
 Turning SSH off asks for a confirmation first: anyone who uses it, scripts included, loses that access. The web interface is not affected, so you can always come back here to turn SSH on again. If SSH is not installed on the NAS, this section says so and has no switch.
+
+## Mobile app API
+
+The API is what the UrsaNAS mobile app will use to manage your files. It is **off** by default: nothing listens on its port until you turn on **Enable the mobile app API**. Next to the switch, UrsaNAS shows whether it is **Listening on port 32080** or **Off**.
+
+Turning it on or off asks for a confirmation, then restarts the web interface, so you are signed out for a few seconds. The API uses its own port, 32080, in plain HTTP (no certificate): turn it on only on a trusted local network or behind a VPN. Only administrators can sign in through it. Turning it off closes the port and keeps the devices that already signed in.
 
 ## Configuration backup
 
